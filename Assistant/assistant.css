@@ -15,4 +15,5 @@ header {
 
 #trip-plan {
     background-color: var(--elevated-surface);
+    border-radius: 25px;
 }
