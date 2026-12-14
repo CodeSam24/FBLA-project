@@ -30,7 +30,7 @@ header {
 #trip-plan {
     background-color: var(--elevated-surface);
     border-radius: 25px;
-    height: 25rem;
+    height: 12rem;
     margin: 0.5rem;
 }
 
@@ -54,8 +54,68 @@ header {
 
 .suggestion-image {
     width: 20%;
+    filter: invert(100%);
 }
 
 .suggestion-text {
     align-content: center;
+}
+
+@media (min-width: 1024px) {
+    header {
+        margin: 1rem 0 1.5rem 0;
+    }
+    
+    #arrow-image {
+        width: 70%;
+        margin-left: none;
+        margin-top: none;
+    }
+
+    #arrow-text {
+        font-size: 3.5rem;
+    }
+
+    .suggestion-tab {
+        margin: 1.5rem 5rem 1.5rem 5rem;
+    }
+
+    .text-one {
+        font-size: 4.4rem;
+    }
+
+    .text-two {
+        font-size: 3rem;
+    }
+
+    #trip-plan {
+        display: flex;
+        flex-direction: row;
+        align-content: center;
+        margin: 2rem 5rem 1rem 5rem;
+        height: 25rem;
+    }
+
+    #AISparkle {
+        width: 100%;
+        justify-self: center;
+    }
+
+    #AISparkle-div {
+        align-content: center;
+        width: 30%;
+    }
+
+    #AIText-div {
+        align-content: center;
+    }
+
+    #suggestion-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .suggestion-text {
+        font-size: 2.6rem;
+    }
 }
