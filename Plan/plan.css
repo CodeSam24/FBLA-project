@@ -10,6 +10,44 @@
     --green: #35c98a;
 }
 
+.plan-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 20px 0; /* Adjust top/bottom spacing as needed */
+}
+
+/* Aligns arrow to the far left */
+.back-link {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+}
+
+.back {
+  width: 24px; /* Adjusted from 100px + 35px padding so it fits neatly in a row */
+  height: auto;
+  filter: invert(100%);
+  display: block;
+}
+
+/* Centers the heading and date text */
+.header-title {
+  text-align: center;
+}
+
+.header-title h1,
+.header-title p {
+  margin: 0;
+}
+
+/* Aligns button to the far right */
+.add-btn {
+  justify-self: end;
+}
+
+
 * {
     box-sizing: border-box;
 }
