@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Assistant | FAQ Bot</title>
+  <!-- Links to your existing global.css (use "global.css" if in root folder) -->
+  <link rel="stylesheet" href="../global.css">
+  <style>
+    /* Custom FAQ Bot styling matching your global.css variables */
+    .assistant-wrapper {
+      margin: 45px auto;
+      max-width: 720px;
+    }
+
+    #chat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    #chat-header {
+      background: linear-gradient(120deg, #172b4d, #203e70);
+      color: var(--text);
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      background: #4ade80;
+      border-radius: 50%;
+    }
+
+    .header-badge {
+      font-size: 11px;
+      color: var(--blue-light);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    #chat-messages {
+      height: 360px;
+      overflow-y: auto;
+      padding: 20px;
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      padding: 12px 16px;
+      border-radius: 12px;
+      max-width: 78%;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .bot {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .user {
+      background: var(--blue);
+      color: #ffffff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* Quick-click suggestion chips */
+    #quick-questions {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--surface-light);
+      color: var(--blue-light);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip:hover {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    #chat-input-area {
+      display: flex;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px;
+      gap: 10px;
+    }
+
+    #user-input {
+      flex: 1;
+      background: var(--background);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #user-input:focus {
+      border-color: var(--blue);
+    }
+
+    #user-input::placeholder {
+      color: var(--muted);
+    }
+
+    #send-btn {
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 0 20px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #send-btn:hover {
+      background: #3678ec;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Matches your site's navbar structure -->
+  <header class="navbar">
+    <a href="../index.html" class="logo">Your<span>Brand</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../Plan/index.html">Plan</a>
+      <a href="../Yours/index.html">Yours</a>
+      <a href="index.html" class="active">Assistant</a>
+    </nav>
+    <div class="profile">
+      <div class="avatar">U</div>
+    </div>
+  </header>
+
+  <main class="container assistant-wrapper">
+    <div id="chat-box">
+      <div id="chat-header">
+        <div class="header-title">
+          <span class="status-dot"></span>
+          <span>Travel FAQ Assistant</span>
+        </div>
+        <span class="header-badge">24/7 Support</span>
+      </div>
+
+      <div id="chat-messages">
+        <div class="msg bot">Hi! I'm your trip planning assistant. Ask me how to plan a trip, view saved itineraries, or check destination guides.</div>
+      </div>
+
+      <!-- One-click buttons for quick testing -->
+      <div id="quick-questions">
+        <button class="chip" onclick="askPreset('How do I plan a trip?')">Plan a trip</button>
+        <button class="chip" onclick="askPreset('Where are my saved trips?')">Saved trips</button>
+        <button class="chip" onclick="askPreset('What destinations do you offer?')">Destinations</button>
+        <button class="chip" onclick="askPreset('Is this free to use?')">Pricing</button>
+      </div>
+
+      <div id="chat-input-area">
+        <input type="text" id="user-input" placeholder="Ask a question about your trip..." onkeypress="if(event.key === 'Enter') sendMessage()">
+        <button id="send-btn" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 1. Update these keywords and answers to match your exact FBLA project details
+    const faqs = [
+      {
+        keywords: ["plan", "create", "start", "build", "itinerary"],
+        answer: "Head over to the 'Plan' tab in the top navigation bar to select your destination, travel dates, and activities."
+      },
+      {
+        keywords: ["saved", "yours", "my trips", "find", "view"],
+        answer: "All of your saved itineraries and upcoming trips can be viewed anytime under the 'Yours' tab."
+      },
+      {
+        keywords: ["destination", "where", "california", "new york", "mountains", "places"],
+        answer: "We currently feature curated guides for California, New York, and Mountain getaways—plus custom trip planning anywhere!"
+      },
+      {
+        keywords: ["price", "cost", "free", "pay", "pricing"],
+        answer: "Creating an account and building custom travel itineraries on our platform is 100% free."
+      },
+      {
+        keywords: ["contact", "support", "help", "email"],
+        answer: "Need extra help with your itinerary? Reach our support team at support@example.com."
+      }
+    ];
+
+    function askPreset(questionText) {
+      document.getElementById("user-input").value = questionText;
+      sendMessage();
+    }
+
+    function sendMessage() {
+      const inputField = document.getElementById("user-input");
+      const userText = inputField.value.trim();
+      if (!userText) return;
+
+      appendMessage(userText, "user");
+      inputField.value = "";
+
+      const lowerText = userText.toLowerCase();
+      let botReply = "I'm not sure about that yet! Try asking about planning a trip, saved itineraries, or destinations.";
+
+      for (let item of faqs) {
+        if (item.keywords.some(keyword => lowerText.includes(keyword))) {
+          botReply = item.answer;
+          break;
+        }
+      }
+
+      setTimeout(() => appendMessage(botReply, "bot"), 350);
+    }
+
+    function appendMessage(text, sender) {
+      const messagesDiv = document.getElementById("chat-messages");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = `msg ${sender}`;
+      msgDiv.textContent = text;
+      messagesDiv.appendChild(msgDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>
